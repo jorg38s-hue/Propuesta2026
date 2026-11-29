@@ -1,0 +1,194 @@
+:root {
+  --navy: #1b3347;
+  --teal: #1f7a99;
+  --teal-claro: #eaf3f6;
+  --texto: #1f3447;
+  --gris: #66727d;
+  --linea: #d9e3e8;
+  --fuente: "Lato", "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #eef1f4;
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.documento {
+  display: grid;
+  gap: 24px;
+  padding: 24px 16px 96px;
+}
+
+/* Hoja tipo A4 */
+.pagina {
+  position: relative;
+  width: 100%;
+  max-width: 794px;
+  min-height: 1123px;
+  margin: 0 auto;
+  padding: 56px 64px 88px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(27, 51, 71, 0.12);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--teal);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--teal);
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.meta {
+  margin: -8px 0 32px;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+h2 {
+  margin: 32px 0 12px;
+  color: var(--navy);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+h2 .num { margin-right: 6px; }
+
+h3 {
+  margin: 20px 0 6px;
+  color: var(--navy);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+p { margin: 0 0 12px; }
+
+strong { font-weight: 700; color: var(--navy); }
+
+.inversion {
+  margin: 12px 0;
+  padding: 24px 28px;
+  background: var(--teal-claro);
+  border-radius: 4px;
+}
+
+.inversion p:last-child { margin-bottom: 0; }
+
+.precio {
+  margin: 0 0 8px;
+  color: var(--teal);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.nota {
+  color: var(--gris);
+  font-size: 0.88rem;
+}
+
+.proyecto {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.proyecto h3 { margin-top: 18px; }
+
+.proyecto a {
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 700;
+  word-break: break-all;
+  text-decoration: none;
+}
+
+.proyecto a:hover,
+.proyecto a:focus-visible { text-decoration: underline; }
+
+.pie {
+  position: absolute;
+  right: 64px;
+  bottom: 28px;
+  left: 64px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--linea);
+  color: var(--gris);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.btn-imprimir {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font: 700 0.95rem var(--fuente);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(31, 122, 153, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-imprimir:hover { background: #196883; transform: translateY(-1px); }
+.btn-imprimir:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* Móvil: la hoja se adapta al ancho */
+@media (max-width: 720px) {
+  .documento { padding: 12px 10px 88px; gap: 14px; }
+  .pagina { min-height: auto; padding: 32px 22px 72px; }
+  .pie { right: 22px; left: 22px; bottom: 20px; }
+  .inversion { padding: 18px 20px; }
+}
+
+/* Impresión / guardar como PDF */
+@page { size: A4; margin: 0; }
+
+@media print {
+  body { background: #fff; }
+  .documento { padding: 0; gap: 0; display: block; }
+  .pagina {
+    width: 210mm;
+    height: 297mm;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 18mm 22mm 24mm;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .pagina:last-child { page-break-after: auto; break-after: auto; }
+  .pie { right: 22mm; left: 22mm; bottom: 10mm; }
+  .btn-imprimir { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
